@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    ports: ["8000:8000"]
+    volumes: ["datos:/data"]
+    restart: always
+  sync:
+    build: .
+    command: python app/sync.py
+    env_file: .env
+    volumes: ["datos:/data"]
+    restart: always
+volumes:
+  datos:

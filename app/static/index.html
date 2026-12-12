@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Inventario</title>
+<style>
+  body{font-family:sans-serif;max-width:900px;margin:20px auto}
+  input{margin:4px;padding:6px}
+  table{width:100%;border-collapse:collapse}
+  td,th{border:1px solid #999;padding:4px}
+  @media print{form,button{display:none}}
+</style>
+</head>
+<body>
+<h2>Productos</h2>
+<form id="f">
+  <input name="cod" placeholder="Código" required>
+  <input name="prod" placeholder="Producto" required>
+  <input name="descripcion" placeholder="Descripción">
+  <input name="cantidad" type="number" placeholder="Cantidad" required>
+  <input name="valor" type="number" step="0.01" placeholder="Valor" required>
+  <input name="pct_pvp1" type="number" step="0.01" placeholder="% menor" required>
+  <input name="pct_pvp2" type="number" step="0.01" placeholder="% mayor" required>
+  <input name="fecha_ingreso" type="date" required>
+  <button>Guardar</button>
+</form>
+<button onclick="window.print()">Imprimir reporte</button>
+<table>
+  <thead><tr><th>Cód</th><th>Producto</th><th>Cant</th><th>Valor</th>
+  <th>PVP1</th><th>PVP2</th><th>Ingreso</th></tr></thead>
+  <tbody id="t"></tbody>
+</table>
+<script>
+async function cargar(){
+  const r = await (await fetch('/productos')).json();
+  t.innerHTML = r.map(p=>`<tr><td>${p.cod}</td><td>${p.prod}</td><td>${p.cantidad}</td>
+  <td>${p.valor}</td><td>${p.pvp1}</td><td>${p.pvp2}</td><td>${p.fecha_ingreso}</td></tr>`).join('');
+}
+f.onsubmit = async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(f));
+  ['cantidad','valor','pct_pvp1','pct_pvp2'].forEach(k=>d[k]=Number(d[k]));
+  await fetch('/productos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+  f.reset(); cargar();
+};
+cargar();
+</script>
+</body>
+</html>

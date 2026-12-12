@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS productos (
+  id TEXT PRIMARY KEY,
+  cod TEXT NOT NULL,
+  prod TEXT NOT NULL,
+  descripcion TEXT,
+  cantidad INTEGER NOT NULL,
+  valor REAL NOT NULL,
+  pct_pvp1 REAL NOT NULL,
+  pct_pvp2 REAL NOT NULL,
+  fecha_ingreso TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
