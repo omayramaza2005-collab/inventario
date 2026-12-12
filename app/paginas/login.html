@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Iniciar sesión</title>
+<link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+<div class="caja">
+  <h2>🔐 Iniciar sesión</h2>
+  <p>Accede al sistema de gestión</p>
+  <form id="f">
+    <input name="usuario" placeholder="👤 Usuario" required>
+    <input name="clave" type="password" placeholder="🔑 Contraseña" required>
+    <button>Entrar</button>
+  </form>
+</div>
+<script src="/static/app.js"></script>
+<script>
+f.onsubmit = async e => {
+  e.preventDefault();
+  const r = await fetch('/api/login', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(Object.fromEntries(new FormData(f)))
+  });
+  if (r.ok) {
+    toast('Bienvenido, entrando al sistema...', 'ok');
+    setTimeout(() => location.href = '/menu', 900);
+  } else {
+    toast('Usuario o contraseña incorrectos', 'error');
+  }
+};
+</script>
+</body>
+</html>

@@ -3,16 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Inventario</title>
-<style>
-  body{font-family:sans-serif;max-width:900px;margin:20px auto}
-  input{margin:4px;padding:6px}
-  table{width:100%;border-collapse:collapse}
-  td,th{border:1px solid #999;padding:4px}
-  @media print{form,button{display:none}}
-</style>
+<link rel="stylesheet" href="/static/estilos.css">
 </head>
 <body>
-<h2>Productos</h2>
+<div class="barra">
+  <h2>📦 Inventario</h2>
+  <div><a href="/menu">⬅ Menú</a> <button onclick="cerrarSesion()">🚪 Cerrar sesión</button></div>
+</div>
 <form id="f">
   <input name="cod" placeholder="Código" required>
   <input name="prod" placeholder="Producto" required>
@@ -24,15 +21,16 @@
   <input name="fecha_ingreso" type="date" required>
   <button>Guardar</button>
 </form>
-<button onclick="window.print()">Imprimir reporte</button>
+<button onclick="imprimir()">🖨 Imprimir reporte</button>
 <table>
   <thead><tr><th>Cód</th><th>Producto</th><th>Cant</th><th>Valor</th>
   <th>PVP1</th><th>PVP2</th><th>Ingreso</th></tr></thead>
   <tbody id="t"></tbody>
 </table>
+<script src="/static/app.js"></script>
 <script>
 async function cargar(){
-  const r = await (await fetch('/productos')).json();
+  const r = await (await fetch('/productos').then(revisar)).json();
   t.innerHTML = r.map(p=>`<tr><td>${p.cod}</td><td>${p.prod}</td><td>${p.cantidad}</td>
   <td>${p.valor}</td><td>${p.pvp1}</td><td>${p.pvp2}</td><td>${p.fecha_ingreso}</td></tr>`).join('');
 }
@@ -40,9 +38,11 @@ f.onsubmit = async e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(f));
   ['cantidad','valor','pct_pvp1','pct_pvp2'].forEach(k=>d[k]=Number(d[k]));
-  await fetch('/productos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
-  f.reset(); cargar();
+  const r = await fetch('/productos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(revisar);
+  if (r.ok) { toast('Producto guardado. Se sincronizará con la nube cuando haya internet', 'ok'); f.reset(); cargar(); }
+  else toast('No se pudo guardar el producto', 'error');
 };
+function imprimir(){ toast('Preparando el reporte para imprimir...'); setTimeout(() => window.print(), 600); }
 cargar();
 </script>
 </body>

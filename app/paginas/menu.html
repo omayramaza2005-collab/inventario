@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Menú principal</title>
+<link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+<div class="barra">
+  <h2>Dashboard</h2>
+  <div><span id="usuario"></span> <button onclick="cerrarSesion()">🚪 Cerrar sesión</button></div>
+</div>
+<h3 style="text-align:center">Menú principal: selecciona una opción</h3>
+<div class="botones">
+  <button class="boton-menu" onclick="ir('/trabajadores','Registro de trabajadores: aquí puedes registrar y consultar al personal.')">
+    <span>👷</span>Registro de Trabajadores<small>Registrar y ver al personal</small>
+  </button>
+  <button class="boton-menu" onclick="ir('/inventario','Inventario: aquí puedes ver, agregar y controlar los productos.')">
+    <span>📦</span>Inventario<small>Controlar productos y stock</small>
+  </button>
+</div>
+<script src="/static/app.js"></script>
+<script>
+fetch('/api/yo').then(revisar).then(r => r.json()).then(d => {
+  usuario.textContent = '👤 ' + d.usuario;
+  toast('Hola ' + d.usuario + ', elige una opción para comenzar');
+});
+function ir(ruta, mensaje) {
+  toast(mensaje);
+  setTimeout(() => location.href = ruta, 1300);
+}
+</script>
+</body>
+</html>

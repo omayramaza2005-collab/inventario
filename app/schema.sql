@@ -5,3 +5,13 @@ CREATE TABLE IF NOT EXISTS productos (
   fecha_ingreso TEXT NOT NULL, updated_at TEXT NOT NULL,
   sync_estado TEXT DEFAULT 'pendiente'
 );
+
+CREATE TABLE IF NOT EXISTS usuarios (
+  usuario TEXT PRIMARY KEY, salt TEXT NOT NULL, clave TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS trabajadores (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  cedula TEXT UNIQUE NOT NULL, nombre TEXT NOT NULL,
+  cargo TEXT NOT NULL, fecha_ingreso TEXT NOT NULL
+);

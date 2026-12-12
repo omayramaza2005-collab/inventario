@@ -1,0 +1,17 @@
+body{font-family:sans-serif;max-width:900px;margin:20px auto;padding:0 10px}
+input{margin:4px;padding:6px}
+button{padding:6px 12px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:10px}
+td,th{border:1px solid #999;padding:4px}
+.barra{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.caja{max-width:320px;margin:80px auto;padding:20px;border:1px solid #999;border-radius:8px;text-align:center}
+.caja input{display:block;width:90%;margin:8px auto}
+.botones{display:flex;gap:20px;justify-content:center;margin-top:40px}
+.boton-menu{width:250px;height:180px;font-size:18px;border:2px solid #333;border-radius:10px;background:#f2f2f2}
+.boton-menu span{display:block;font-size:56px}
+.boton-menu small{display:block;margin-top:6px;font-size:13px}
+#toasts{position:fixed;top:15px;right:15px;z-index:99}
+.toast{background:#333;color:#fff;padding:10px 14px;margin-bottom:8px;border-radius:6px;max-width:300px}
+.toast.ok{background:#2e7d32}
+.toast.error{background:#c62828}
+@media print{form,button,.barra a,#toasts{display:none}}

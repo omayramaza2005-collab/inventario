@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Registro de trabajadores</title>
+<link rel="stylesheet" href="/static/estilos.css">
+</head>
+<body>
+<div class="barra">
+  <h2>👷 Registro de Trabajadores</h2>
+  <div><a href="/menu">⬅ Menú</a> <button onclick="cerrarSesion()">🚪 Cerrar sesión</button></div>
+</div>
+<form id="f">
+  <input name="cedula" placeholder="Cédula" required>
+  <input name="nombre" placeholder="Nombre completo" required>
+  <input name="cargo" placeholder="Cargo" required>
+  <input name="fecha_ingreso" type="date" required>
+  <button>Guardar</button>
+</form>
+<table>
+  <thead><tr><th>Cédula</th><th>Nombre</th><th>Cargo</th><th>Ingreso</th></tr></thead>
+  <tbody id="t"></tbody>
+</table>
+<script src="/static/app.js"></script>
+<script>
+async function cargar(){
+  const r = await (await fetch('/trabajadores/lista').then(revisar)).json();
+  t.innerHTML = r.map(p=>`<tr><td>${p.cedula}</td><td>${p.nombre}</td><td>${p.cargo}</td><td>${p.fecha_ingreso}</td></tr>`).join('');
+}
+f.onsubmit = async e => {
+  e.preventDefault();
+  const r = await fetch('/trabajadores',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify(Object.fromEntries(new FormData(f)))}).then(revisar);
+  if (r.ok) { toast('Trabajador guardado', 'ok'); f.reset(); cargar(); }
+  else toast('No se pudo guardar el trabajador', 'error');
+};
+cargar();
+</script>
+</body>
+</html>
